@@ -42,14 +42,14 @@ jobs:
           cache-from: type=gha
           cache-to: type=gha,mode=max
       - name: Scan HIGH and CRITICAL
-        uses: aquasecurity/trivy-action@0.28.0
+        uses: aquasecurity/trivy-action@v0.36.0
         with:
           image-ref: lab3:${{ github.sha }}
           format: table
           severity: HIGH,CRITICAL
           exit-code: "0"
       - name: CRITICAL gate
-        uses: aquasecurity/trivy-action@0.28.0
+        uses: aquasecurity/trivy-action@v0.36.0
         with:
           image-ref: lab3:${{ github.sha }}
           format: table
